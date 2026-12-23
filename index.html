@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The One Thing</title>
+<meta name="claude:search" content="A clickable phone app prototype where two people, strangers or friends, each pick one task and have 24 hours to finish it. Shows both phones side by side on a yellow ground, with a two-halves face that joins when both are done. Both tap ready to start together, then share a line or photo of what you did to earn points and cheers. An accountability partner or buddy challenge app.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="The One Thing">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcf33,#4b1a5e);--ink:light-dark(#26122e,#fff3fa);--scr:light-dark(#fff,#230d2d);--soft:light-dark(#f6eef8,#3a1a48);--mute:light-dark(#66506f,#cdb4d6);--line:light-dark(#8b7793,#9a7aa8);--a:#ff6a48;--b:light-dark(#4b3bff,#8d82ff);--ta:light-dark(#ffe1d9,#5c2a2c);--tb:light-dark(#e0ddff,#352a70);--onb:light-dark(#fff,#1a0b22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Gabarito,ui-rounded,system-ui,sans-serif;overflow-x:clip}
+header,footer{max-width:900px;margin:auto;padding:20px 16px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{font-size:34px;line-height:1.05;font-weight:800;margin:0}
+h2{font-size:27px;line-height:1.1;font-weight:800;margin:0;text-wrap:balance}
+p{margin:0}footer p{max-width:60ch;font-size:15px}footer ul{margin:6px 0 10px;padding-left:20px;font-size:15px;display:grid;gap:3px}
+.intro p{max-width:48ch;margin-top:6px;font-size:15px}.tools{display:grid;gap:4px}.tools .lab{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:2px solid var(--ink);background:none;border-radius:14px;padding:8px 14px;font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--ink);color:var(--scr);width:100%;min-height:54px;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>button{flex:1 1 auto}
+.txt{border:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+#tabs{display:none}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:clamp(12px,4vw,56px);padding:0 16px}
+.phone{background:var(--scr);border:9px solid #26122e;border-radius:46px;height:730px;overflow:hidden;box-shadow:0 14px 0 #26122e33}
+.view{height:100%;overflow-y:auto;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--mute)}.top b{color:var(--ink)}
+input,textarea{width:100%;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:11px 13px;font-size:16px}
+textarea{font-size:20px;line-height:1.25;resize:none}
+label,.lab{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:6px;border-color:var(--line)}
+.seg [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--scr)}
+.card{border-radius:18px;padding:13px 15px;background:var(--ta)}.card.b{background:var(--tb)}
+.card.done{background:var(--a);color:#26122e}.card.b.done{background:var(--b);color:var(--onb)}
+.card p{overflow-wrap:anywhere}.card small{font-size:14px;display:block}.card p{font-size:18px;font-weight:700;line-height:1.25}
+.art{display:block;width:min(100%,230px);margin:0 auto}
+.clock{text-align:center}.clock b{font-size:32px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;display:block}
+.log{list-style:none;margin:0;padding:0;font-size:15px;display:grid;gap:5px}.log time{color:var(--mute);margin-right:6px}
+.log li{overflow-wrap:anywhere}
+.code{font-size:38px;font-weight:800;letter-spacing:.12em;text-align:center}
+.hint{font-size:15px;color:var(--mute)}
+.who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px}.who .txt{padding-inline:0}.who b{color:var(--ink)}
+.pts{display:grid;gap:6px}.pts div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0}
+.push{margin-top:auto}.view>*{flex:none}.row>button{min-width:max-content}
+.card img{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:8px}.card q{display:block;margin-top:6px;overflow-wrap:anywhere}
+.pic{display:flex;align-items:center;justify-content:center;min-height:44px;border:2px dashed var(--line);border-radius:14px;margin:8px 0;cursor:pointer}.pic input{position:absolute;opacity:0;width:1px;height:1px}.pic:focus-within{outline:3px solid var(--b);outline-offset:2px}
+.big{font-size:150px;line-height:1;font-weight:800;text-align:center;margin:auto}
+.half{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+@media(max-width:679px){header{padding-block:12px}h1{font-size:26px}
+#tabs{display:flex;max-width:460px;margin:0 auto 12px;padding:0 16px}#tabs button{border-color:var(--ink)}
+main{grid-template-columns:minmax(0,460px)}.phone{height:auto;min-height:600px;border-width:0;border-radius:28px;box-shadow:none}.view{min-height:600px}
+.phone.off{display:none}}
+@media(prefers-reduced-motion:reduce){.half{transition:none}}
+</style></head><body>
+<header><div class="intro"><h1>The One Thing</h1><p>A prototype you play from both sides: tap through Person A’s and Person B’s phone as if you were two people. The people, tasks and points are samples.</p></div>
+<div class="tools"><span class="lab">Testing controls</span><div class="row"><button id="skip">Skip 6 hours</button><button id="fresh">Start from the beginning</button></div><p class="hint" id="skiphint">Skip works once a challenge is running.</p></div></header>
+<div id="tabs" class="seg"><button data-tab="0">Person A’s phone</button><button data-tab="1">Person B’s phone</button></div>
+<main><section class="phone" id="p0" aria-label="Person A’s phone"></section><section class="phone" id="p1" aria-label="Person B’s phone"></section></main>
+<footer><div><p><b>Tell me what you think</b></p><ul><li>Does 24 hours feel right, or too long or short?</li><li>Would you do this with a stranger, or only with a friend?</li><li>What would make you open it again tomorrow?</li></ul><p class="hint">Everything stays in this browser. Nothing is sent to anyone.</p></div></footer>
+<script>
+{
+const OWN=100,BONUS=25,DAY=864e5,HR=36e5,KEY='one-thing-v2',$=q=>document.querySelector(q);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const alias=()=>pick(['Quiet','Brisk','Lucky','Gentle','Bold','Sunny'])+' '+pick(['Heron','Fox','Otter','Comet','Maple','Badger']);
+const user=(al,pts,streak)=>({al,anon:true,name:'',task:'',mode:'random',post:null,passed:false,codeIn:'',err:'',note:'',proof:'',pic:'',menu:false,res:null,met:false,pts,streak});
+const fresh=()=>({skew:0,live:null,room:null,u:[user('Quiet Heron',0,0),user('Brisk Fox',0,0)]});
+const sample=()=>{const n=Date.now(),s=fresh();s.u=[user('Quiet Heron',600,4),user('Brisk Fox',900,7)];
+ s.live={start:n-9.2*HR,t:['Call the dentist and book the checkup','Go for the run I keep putting off'],n:['Quiet Heron','Brisk Fox'],done:[0,n-1.5*HR],paid:[0,1],proof:['','5 km in the end. Legs are jelly, very happy.'],pic:['',''],cheer:[0,0],log:[{at:n-9.2*HR,x:'You started together.'},{at:n-1.5*HR,x:'Brisk Fox showed what they did.'},{at:n-1.4*HR,x:'Brisk Fox: “Your turn. You’ve got this.”'}]};return s};
+let S,tab=0,counting=false;
+const now=()=>Date.now()+S.skew;
+const nm=i=>{const u=S.u[i];return u.anon||!u.name.trim()?u.al:u.name.trim()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const left=()=>Math.max(0,S.live.start+DAY-now());
+const fmt=ms=>{const s=Math.floor(ms/1e3),z=n=>String(n).padStart(2,'0');return z(Math.floor(s/3600))+':'+z(Math.floor(s/60)%60)+':'+z(s%60)};
+const clock=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const say=x=>S.live.log.push({at:now(),x});
+const norm=t=>String(t).toLowerCase().replace(/[@4]/g,'a').replace(/3/g,'e').replace(/[1!|]/g,'i').replace(/0/g,'o').replace(/[$5]/g,'s').replace(/(.)\1{2,}/g,'$1$1');
+const HARM=/kill (my ?self|me)|suicid|self.?harm|cut(ting)? my ?self|end (it all|my life)|starv(e|ing) my ?self/;
+const BAD=/\b(fuck|fck|shit|bitch|cunt|dick|cock|pussy|slut|whore|fag|nigg|retard|porn|nude|naked|sex|rape|molest|kill|murder|nazi|cocaine|heroin|meth\b|steal|shoplift|revenge|stalk|harass|bully)/;
+const flag=t=>{const s=norm(t||'');return HARM.test(s)?'That can’t be shared here. If you’re having a hard time, free support is at findahelpline.com.':BAD.test(s)?'Keep it kind and safe: that has words this app doesn’t allow.':''};
+
+const art=(d,p)=>{const both=d[0]&&d[1],g=both?0:7;
+ const eye=(x,on,look)=>on?`<circle cx="${x}" cy="106" r="13" fill="#fff"/><circle cx="${x+look}" cy="107" r="6.5" fill="#26122e"/>`:`<path d="M${x-13} 106q13 11 26 0" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
+ const half=(i,path,mouth,x,look)=>`<g class="half" style="transform:translateX(${i?g:-g}px)"><path d="${path}" fill="var(--${d[i]?'':'t'}${i?'b':'a'})"/>${eye(x,d[i],look)}<path d="${mouth}" fill="none" stroke="${d[i]?'#26122e':'var(--ink)'}" stroke-width="6"/></g>`;
+ return `<svg class="art" viewBox="0 0 240 240" role="img" aria-label="${both?'Two halves joined into one smiling face':'Two halves of a face, '+(d[0]||d[1]?'one awake, one asleep':'both asleep')}"><circle cx="120" cy="120" r="110" fill="none" stroke="var(--soft)" stroke-width="10"/><circle class="ring" cx="120" cy="120" r="110" fill="none" stroke="var(--ink)" stroke-width="10" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 120 120)"/>`
+ +half(0,'M120 32A88 88 0 0 0 120 208Z','M120 158Q96 158 86 138',88,4)+half(1,'M120 32A88 88 0 0 1 120 208Z','M120 158Q144 158 154 138',152,-4)+'</svg>'};
+const card=(i,who,task,done,pr,pic)=>`<div class="card ${i?'b':''} ${done?'done':''}"><small>${esc(who)}${done?' · done':''}</small><p>${esc(task)}</p>${done&&pr?`<q>${esc(pr)}</q>`:''}${done&&pic?`<img src="${esc(pic)}" alt="Photo shared by ${esc(who)}">`:''}</div>`;
+const share=(L,i)=>[(L.proof||[])[i],(L.pic||[])[i]];
+const top=u=>`<div class="top"><span><b>${u.pts}</b> points</span><span><b>${u.streak}</b> day streak</span></div>`;
+const b=(act,text,cls='',x='')=>`<button data-act="${act}" class="${cls}" ${x}>${text}</button>`;
+
+function draft(i){const u=S.u[i],o=S.u[1-i],q=o.post;
+ const see=q&&!u.passed&&(q.mode!=='code'||u.codeIn.trim().toUpperCase()===q.code);
+ const modes=[['random','Anyone'],['code','A friend']];if(u.met)modes.push(['again','Same partner']);
+ let h=top(u);
+ if(see)h+=`<h2>${esc(nm(1-i))} wants company</h2>${card(1-i,'They’re doing',q.task,0)}<p class="hint">You each do your own task and earn your own points.</p>`;
+ else h+=`<h2>What’s your one thing today?</h2>`;
+ h+=`<div><label for="task${i}">${see?'Your own one thing':'Something you want or have to do'}</label><textarea id="task${i}" data-f="task" rows="2" maxlength="80" placeholder="Clear the kitchen table">${esc(u.task)}</textarea></div>`;
+ if(!see)h+=`<div><span class="lab">Do it with</span><div class="seg">${modes.map(m=>b('mode',m[1],'',`data-v="${m[0]}" aria-pressed="${u.mode===m[0]}"`)).join('')}</div></div>`;
+ h+=`<div class="who"><span class="hint">They see you as <b>${esc(u.anon?u.al:(u.name.trim()||'your first name'))}</b></span>${u.anon?b('anon','Use my name','txt','data-v=""'):b('anon','Stay anonymous','txt','data-v="1"')}</div>`;
+ if(!u.anon)h+=`<div><label for="name${i}">First name</label><input id="name${i}" data-f="name" maxlength="20" autocomplete="off" value="${esc(u.name)}"></div>`;
+ if(u.err)h+=`<p role="alert"><b>${esc(u.err)}</b></p>`;
+ if(see)h+=b('accept','Accept and meet at the start','go')+b('pass','Pass on this one','txt');
+ else{h+=b('post','Send my request','go');
+  if(u.passed&&q)h+=`<p class="hint">You passed on a request. They won’t be told.</p>`+b('unpass','Show it again','txt');
+  h+=`<div class="push">${u.joinOpen||u.codeIn?`<label for="code${i}">Code from a friend</label><div class="row" style="flex-wrap:nowrap"><input id="code${i}" data-f="codeIn" maxlength="5" autocomplete="off" autocapitalize="characters" value="${esc(u.codeIn)}">${b('join','Join')}</div>`:b('joinopen','Got a code from a friend?','txt')}</div>`}
+ return h}
+function wait(i){const u=S.u[i],p=u.post;
+ return top(u)+`<h2>${p.mode==='code'?'Send this code to your friend':p.mode==='again'?'Asking your last partner':'Looking for a partner'}</h2>`+(p.mode==='code'?`<div class="code">${p.code}</div>`:art([0,0],0))+card(i,'Your one thing',p.task,0)
+ +`<p class="hint">${p.mode==='code'?'On the other phone, type the code and tap Join.':'On the other phone, accept the request.'} Then you both tap ready and start together.</p>`+b('cancel','Cancel request','push')}
+function room(i){const R=S.room,o=1-i;
+ return top(S.u[i])+`<h2>${R.r[i]?'Waiting for '+esc(R.n[o]):'Start at the same time'}</h2>`+art(R.r,0)+card(i,'Your one thing',R.t[i],0)+card(o,R.n[o]+(R.r[o]?' is ready':' isn’t ready yet'),R.t[o],0)
+ +'<p class="hint">When you’re both ready, one countdown starts both 24-hour clocks.</p>'+(R.r[i]?b('unready','Not ready yet'):b('ready','I’m ready','go'))+b('back','Back out','txt')}
+function count(i){return `<h2 style="text-align:center">You and ${esc(S.live.n[1-i])} start in</h2><div class="big">${Math.max(1,Math.ceil((S.live.start-now())/1e3))}</div>`+card(i,'Your one thing',S.live.t[i],0)}
+function live(i){const u=S.u[i],L=S.live,o=1-i;
+ let h=top(u)+art(L.done,left()/DAY*100)+`<div class="clock"><b class="left">${fmt(left())}</b>left for both of you</div>`+card(i,'Your one thing',L.t[i],L.done[i],...share(L,i))+card(o,L.n[o],L.t[o],L.done[o],...share(L,o));
+ if(L.done[o])h+=(L.cheer||[])[o]?`<p class="hint">You cheered for ${esc(L.n[o])}.</p>`:b('cheer','Cheer for '+esc(L.n[o]));
+ if(!L.done[i])h+=`<div><label for="proof${i}">Finished? Show ${esc(L.n[o])}</label><input id="proof${i}" data-f="proof" maxlength="120" autocomplete="off" placeholder="What did you get done?" value="${esc(u.proof)}"><label class="pic"><input type="file" accept="image/*" id="pic${i}">${u.pic?'Photo added. Change it':'Add a photo'}</label>${u.err?`<p role="alert" style="margin-bottom:8px"><b>${esc(u.err)}</b></p>`:''}${b('done',`Share it, get ${OWN} points`,'go')}</div>`;
+ else h+=`<h2>You did it. +${OWN} points</h2><p class="hint">${(L.cheer||[])[i]?esc(L.n[o])+' cheered for you. ':''}These points are yours whatever happens next. If ${esc(L.n[o])} finishes too, you each get ${BONUS} more.</p><div><label for="note${i}">Leave them a note</label><div class="row" style="flex-wrap:nowrap"><input id="note${i}" data-f="note" maxlength="100" autocomplete="off" value="${esc(u.note)}">${b('note','Send')}</div>${u.err?`<p role="alert" style="margin-top:8px"><b>${esc(u.err)}</b></p>`:''}</div>`+b('undo','Undo, I’m not finished','txt');
+ h+=`<div><span class="lab">Send a nudge</span><div class="row">${['You’ve got this','Starting now','Almost there'].map(t=>b('nudge',t,'',`data-v="${t}"`)).join('')}</div></div>`;
+ h+=`<ul class="log">${L.log.slice(-4).reverse().map(l=>`<li><time>${clock(l.at)}</time>${esc(l.x)}</li>`).join('')}</ul>`;
+ h+=u.menu?`<div class="card ${i?'b':''}"><small>Leaving ends the challenge for both of you.</small><div class="row" style="margin-top:8px">${b('leave','Leave')}${b('report','Report and block')}${b('menu','Stay')}</div></div>`:b('menu','Leave or report','txt');
+ return h}
+function result(i){const u=S.u[i],r=u.res,o=1-i,both=r.done[0]&&r.done[1];
+ const t=both?'You both did it':r.why==='self'?'You left the challenge':r.why==='reported'?'Partner blocked':r.why==='left'?'Your partner left':r.done[i]?'You finished yours':r.done[o]?'Your partner finished, you didn’t':'Time ran out for both of you';
+ return top(u)+art(r.done,both?100:0)+`<h2 style="text-align:center">${t}</h2>`+(r.why==='reported'?'<p class="hint">In the real app this sends a report for review. Here, nothing is sent.</p>':'')+card(i,'Your one thing',r.t[i],r.done[i],...share(r,i))+card(o,r.n[o],r.t[o],r.done[o],...share(r,o))
+ +`<div class="pts"><div><span>Finished yours</span><b>+${r.done[i]?OWN:0}</b></div><div><span>Bonus: partner finished too</span><b>+${both?BONUS:0}</b></div></div><div class="push"></div>`
+ +(r.why?'':b('again','Go again with '+esc(r.n[o]),'go'))+b('next','Pick tomorrow’s one thing')}
+function render(i){const u=S.u[i],el=$('#p'+i),id=document.activeElement&&el.contains(document.activeElement)?document.activeElement.id:'',old=el.firstElementChild,kind=u.res?'r':S.live?(now()<S.live.start?'c':'l'):S.room?'m':u.post?'w':'d',y=old&&old.dataset.k===kind?old.scrollTop:0;
+ el.innerHTML=`<div class="view" data-k="${kind}">${kind==='r'?result(i):kind==='l'?live(i):kind==='c'?count(i):kind==='m'?room(i):kind==='w'?wait(i):draft(i)}</div>`;
+ el.firstElementChild.scrollTop=y;if(id){const f=document.getElementById(id);if(f)f.focus()}}
+function draw(){[0,1].forEach(render);[0,1].forEach(i=>$('#p'+i).classList.toggle('off',i!==tab));document.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.tab===tab));$('#skip').disabled=!S.live;$('#skiphint').hidden=!!S.live;save()}
+
+function begin(){const R=S.room,n=now()+3000;S.room=null;counting=true;S.live={start:n,t:R.t,n:R.n,done:[0,0],paid:[0,0],proof:['',''],pic:['',''],cheer:[0,0],log:[{at:n,x:'You started together.'}]}}
+function start(t){S.room={t,n:[nm(0),nm(1)],r:[0,0]};
+ S.u.forEach(u=>{u.post=null;u.passed=false;u.codeIn='';u.task='';u.note='';u.proof='';u.pic='';u.err='';u.menu=false})}
+const pay=i=>{const L=S.live;L.paid=L.paid||[0,0];if(L.done[i]&&!L.paid[i]){L.paid[i]=1;S.u[i].pts+=OWN;S.u[i].streak++}};
+function finish(why){pay(0);pay(1);const L=S.live,both=L.done[0]&&L.done[1];
+ S.u.forEach((u,i)=>{if(both)u.pts+=BONUS;if(!L.done[i]&&(!why||why[i]!=='left'))u.streak=0;
+  u.res={t:L.t,n:L.n,done:L.done.slice(),proof:L.proof,pic:L.pic,why:why?why[i]:''};u.met=!why;u.menu=false;if(why&&u.mode==='again')u.mode='random'});S.live=null}
+const acts={
+ mode(u,i,v){u.mode=v},anon(u,i,v){u.anon=!!v},
+ post(u,i){const o=S.u[1-i];if(!u.task.trim())return u.err='Write your one thing first.';const f=flag(u.task)||(!u.anon&&flag(u.name));if(f)return u.err=f;u.err='';
+  const mode=u.mode;u.post={mode,task:u.task.trim(),code:mode==='code'?Array.from({length:5},()=>pick([...'ABCDEFGHJKMNPQRSTUVWXYZ23456789'])).join(''):''};o.passed=false;
+  if(mode==='random'&&o.post&&o.post.mode==='random'&&!u.passed){const t=[];t[i]=u.post.task;t[1-i]=o.post.task;start(t)}},
+ accept(u,i){const q=S.u[1-i].post;if(!q)return;if(!u.task.trim())return u.err='Write your one thing first.';const f=flag(u.task)||(!u.anon&&flag(u.name));if(f)return u.err=f;u.err='';const t=[];t[i]=u.task.trim();t[1-i]=q.task;start(t)},
+ joinopen(u){u.joinOpen=true},
+ pass(u){u.passed=true;u.codeIn='';u.err=''},unpass(u){u.passed=false},cancel(u,i){u.post=null;S.u[1-i].passed=false},
+ join(u,i){const q=S.u[1-i].post,ok=q&&q.mode==='code'&&u.codeIn.trim().toUpperCase()===q.code;u.err=ok?'':'No open request has that code.';if(ok)u.passed=false},
+ ready(u,i){S.room.r[i]=1;if(S.room.r[1-i])begin()},unready(u,i){S.room.r[i]=0},
+ back(u,i){const R=S.room;S.room=null;S.u.forEach((v,j)=>{v.task=R.t[j];v.err=j===i?'':R.n[i]+' backed out. Your task is still here.'})},
+ cheer(u,i){const L=S.live;(L.cheer=L.cheer||[0,0])[1-i]=1;say(L.n[i]+' cheered for '+L.n[1-i]+'.')},
+ done(u,i){const L=S.live;if(!u.proof.trim()&&!u.pic)return u.err='Share a line or a photo first.';const f=flag(u.proof);if(f)return u.err=f;u.err='';(L.proof=L.proof||['',''])[i]=u.proof.trim();(L.pic=L.pic||['',''])[i]=u.pic;L.done[i]=now();pay(i);say(L.n[i]+' showed what they did.');if(S.live.done[1-i])finish()},
+ undo(u,i){S.live.done[i]=0;if((S.live.paid||[])[i]){S.live.paid[i]=0;u.pts-=OWN;u.streak--}say(S.live.n[i]+' isn’t finished yet.')},
+ nudge(u,i,v){say(S.live.n[i]+': “'+v+'”')},
+ note(u,i){const f=flag(u.note);if(f)return u.err=f;u.err='';if(u.note.trim()){say(S.live.n[i]+': “'+u.note.trim()+'”');u.note=''}},
+ menu(u){u.menu=!u.menu},
+ leave(u,i){const w=[];w[i]='self';w[1-i]='left';finish(w)},report(u,i){const w=[];w[i]='reported';w[1-i]='left';finish(w)},
+ again(u){u.res=null;u.mode='again'},next(u){u.res=null;u.mode='random';if(u.anon)u.al=alias()}};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.tab){tab=+t.dataset.tab;return draw()}
+ const ph=t.closest('.phone');if(!ph||!t.dataset.act)return;const i=+ph.id[1];
+ if(S.live&&left()<=0)finish();else acts[t.dataset.act](S.u[i],i,t.dataset.v);draw();
+ if(t.dataset.act==='joinopen'){const f=document.getElementById('code'+i);if(f)f.focus()}});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f){S.u[+e.target.closest('.phone').id[1]][f]=e.target.value;save()}});
+document.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const i=+e.target.closest('.phone').id[1],L=S.live,url=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);if(S.live===L&&L&&!L.done[i]){S.u[i].pic=c.toDataURL('image/jpeg',.75);S.u[i].err='';draw()}};
+ im.onerror=()=>{URL.revokeObjectURL(url);S.u[i].err='That photo could not be opened.';draw()};im.src=url});
+$('#skip').onclick=()=>{S.skew+=6*HR;if(S.live&&left()<=0)finish();draw()};
+$('#fresh').onclick=()=>{S=fresh();draw()};
+setInterval(()=>{if(!S||!S.live)return;const c=now()<S.live.start;if(c||counting){counting=c;return draw()}if(left()<=0){finish();return draw()}
+ document.querySelectorAll('.left').forEach(x=>x.textContent=fmt(left()));document.querySelectorAll('.ring').forEach(x=>x.setAttribute('stroke-dasharray',left()/DAY*100+' 100'))},250);
+const boot=d=>{let s=d&&d.u?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=s&&s.u?s:sample();counting=!!S.live&&now()<S.live.start;if(S.live&&left()<=0)finish();draw()};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script></body></html>
